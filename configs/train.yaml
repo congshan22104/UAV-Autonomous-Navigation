@@ -1,0 +1,18 @@
+seeds: [0, 10, 100]
+# 仅选择仿真配置文件名；场景 scene.*、无人机 drone.* 均在对应 sim_*.yaml 中，不要写在本文件。
+# 别名：city → sim_city.yaml，real → sim_real.yaml，city_dynamic → sim_city_dynamic.yaml；也可写 sim_city.yaml 等。
+sim_profile: sim_city.yaml
+
+# 训练设备（覆盖 ppo.yaml 中的 device）；命令行 --device 优先级更高
+device: cuda:1
+
+swanlab_project: drone_navigation
+swanlab_mode: online
+swanlab_enabled: True
+log_root: logs
+curriculum_buildings: [50, 80, 100]
+
+# 日志 / 评测等与训练流程相关的项（原 env.yaml rollout）
+rollout:
+  save_freq: 20
+  num_test_episodes: 20

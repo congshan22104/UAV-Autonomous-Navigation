@@ -1,0 +1,62 @@
+# 动态城市场景：参考 sim_city，叠加动态障碍物。train.yaml: sim_profile: city_dynamic
+use_gui: True
+
+scene:
+  type: city_dynamic
+  use_ground: true
+  voxel:
+    size: 1
+  city:
+    num_maps: 5
+    city_side_m: 500.0
+    city_volume_height_m: 120.0
+    num_buildings: 50
+    min_size: 8.0
+    max_size: 26.0
+    low_height: [8.0, 50.0]
+    high_height: [50.0, 120.0]
+    high_ratio: 0.3
+    min_gap: 1.2
+    dynamic_obstacles:
+      enabled: true
+      num_obstacles: 16
+      move_range: 12.0
+      speed_min: 0.8
+      speed_max: 2.2
+      size_min: 3.0
+      size_max: 7.0
+      height_min: 8.0
+      height_max: 16.0
+  obstacle:
+    num_obstacles: 100
+    min_radius: 5
+    max_radius: 10
+    min_height: 60
+    max_height: 200
+  region:
+    x_min: -250
+    x_max: 250
+    y_min: -250
+    y_max: 250
+    z_min: 3
+    z_max: 12
+    start_z_fixed: 5.0
+    target_z_min: 6.0
+    z_sampling: low
+    spawn_mode: square_outside
+    ring_outside_m: 10
+  target_clearance: 2.0
+
+drone:
+  init_pos: random
+  urdf_path: drone_nav_rl/assets/urdf/cf2x.urdf
+  scale: 1.0
+  depth_camera:
+    fov_deg: 120
+    width: 224
+    height: 224
+    near: 0.5
+    far: 150.0
+    offset_body: [0.3, 0.0, 0.0]
+    forward_body: [1.0, 0.0, 0.0]
+    up_body: [0.0, 0.0, 1.0]

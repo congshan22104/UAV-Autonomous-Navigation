@@ -1,0 +1,63 @@
+# 城市场景：500m×500m×120m 方形体内随机长方体楼宇；地面为正方形薄板（默认含外扩环）。
+# 未写 city_side_m 时可用 city_radius 表示城内正方形半边长（与旧圆盘布局口径一致）。
+# 场景类型 scene.type、无人机 drone.* 均在本文件配置，勿在 train 中重复。
+use_gui: True
+
+scene:
+  type: city
+  use_ground: true
+  voxel:
+    size: 1
+  city:
+    num_maps: 5
+    city_side_m: 500.0
+    city_volume_height_m: 120.0
+    num_buildings: 50
+    min_size: 8.0
+    max_size: 26.0
+    low_height: [8.0, 50.0]
+    high_height: [50.0, 120.0]
+    high_ratio: 0.3
+    min_gap: 1.2
+  obstacle:
+    num_obstacles: 100
+    min_radius: 5
+    max_radius: 10
+    min_height: 60
+    max_height: 200
+  region:
+    x_min: -250
+    x_max: 250
+    y_min: -250
+    y_max: 250
+    z_min: 3
+    z_max: 12
+    start_z_fixed: 5.0
+    target_z_min: 6.0
+    z_sampling: low
+    # square_outside：起点在外扩正方形周界上，终点在对边周界上随机（也可用兼容别名 diameter_outside）
+    # ring_outside_m / diameter_outside_m：相对城内半边长再外推的米数（500m 城内 → 半边长 250，+10 → 环在半宽 260 的方周上）
+    spawn_mode: square_outside
+    ring_outside_m: 10
+  target_clearance: 2.0
+
+drone:
+  init_pos: random
+  urdf_path: drone_nav_rl/assets/urdf/cf2x.urdf
+  scale: 1.0
+  # 机载深度相机（与 Drone.get_depth_image / reward 深度反投影共用 near、far）
+  depth_camera:
+    fov_deg: 120
+    width: 224
+    height: 224
+    near: 0.5
+    far: 150.0
+    offset_body: [0.3, 0.0, 0.0]
+    forward_body: [1.0, 0.0, 0.0]
+    up_body: [0.0, 0.0, 1.0]
+    # log_depth_stats: true
+    # log_depth_stats_frames: 20
+    # 保留 raw / 线性米制 / 归一化 便于核对（.npy + 三联图 *_compare.png）
+    # save_compare_dir: output/depth_compare
+    # save_compare_every: 1
+    # save_compare_max_frames: 30

@@ -1,0 +1,6 @@
+extra_rewards:
+  arrival_reward: 5.0
+  collision_penalty: -5.0
+active_components:
+  # nonlinear_collision_penalty: 1.0
+  image_nonlinear_collision_penalty_2: 1.0

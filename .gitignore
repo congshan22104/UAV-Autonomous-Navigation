@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.DS_Store
+
+.tmp_*/
+logs/
+output/
+
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Keep lightweight sample checkpoints only if needed
+*.pth
+*.pt
+*.zip
+

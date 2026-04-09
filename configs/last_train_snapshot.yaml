@@ -1,0 +1,113 @@
+cli_args:
+  config_dir: null
+  device: cuda:0
+train_cfg:
+  seeds:
+  - 0
+  - 10
+  - 100
+  sim_profile: sim_city.yaml
+  device: cuda:0
+  swanlab_project: drone_navigation
+  swanlab_mode: online
+  swanlab_enabled: true
+  log_root: logs
+  curriculum_buildings:
+  - 50
+  - 80
+  - 100
+  rollout:
+    save_freq: 20
+    num_test_episodes: 20
+ppo_cfg:
+  algo_name: ppo_discrete_rnn
+  K_epochs: 10
+  batch_size: 16
+  mini_batch_size: 2
+  lr: 0.0003
+  gamma: 0.95
+  lamda: 0.95
+  epsilon: 0.2
+  entropy_coef: 0.01
+  hidden_dim: 64
+  max_train_steps: 500000
+  evaluate_freq: 5000.0
+  evaluate_times: 20
+  save_freq: 20
+  device: cuda:0
+  set_adam_eps: true
+  use_adv_norm: true
+  use_grad_clip: true
+  use_gru: true
+  use_lr_decay: true
+  use_orthogonal_init: true
+  use_reward_scaling: true
+  use_state_norm: false
+  use_tanh: true
+env_config_merged:
+  use_gui: false
+  scene:
+    type: city
+    use_ground: true
+    voxel:
+      size: 1
+    city:
+      num_maps: 5
+      city_radius: 250.0
+      num_buildings: 50
+      min_size: 8.0
+      max_size: 26.0
+      low_height:
+      - 8.0
+      - 35.0
+      high_height:
+      - 8.0
+      - 35.0
+      high_ratio: 0.0
+      min_gap: 1.2
+    obstacle:
+      num_obstacles: 100
+      min_radius: 5
+      max_radius: 10
+      min_height: 60
+      max_height: 200
+    region:
+      x_min: -250
+      x_max: 250
+      y_min: -250
+      y_max: 250
+      z_min: 3
+      z_max: 12
+      start_z_fixed: 5.0
+      target_z_min: 6.0
+      z_sampling: low
+      spawn_mode: diameter_outside
+      diameter_outside_m: 10
+    target_clearance: 2.0
+  drone:
+    init_pos: random
+    urdf_path: drone_nav_rl/assets/urdf/cf2x.urdf
+    scale: 1.0
+  action:
+    type: discrete_adjust
+    range: 1/8
+    speed: 5.0
+  observation:
+    dim: 25
+    grid_shape: (5,5)
+    normalize: true
+    to_real_distance: false
+  episode:
+    max_episode_timesteps: 2000
+    action_repeat: 30
+  reward:
+    extra_rewards:
+      arrival_reward: 5.0
+      collision_penalty: -5.0
+    active_components:
+      nonlinear_collision_penalty: 1.0
+  sim_profile: city
+  sim_config_file: sim_city.yaml
+  rollout:
+    save_freq: 20
+    num_test_episodes: 20

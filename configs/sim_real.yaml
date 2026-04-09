@@ -1,0 +1,36 @@
+# 真实 STL 建筑地图。train.yaml: sim_profile: real 或 sim_real.yaml；场景/无人机仅在本文件配置。
+use_gui: False
+
+scene:
+  type: real
+  use_ground: false
+  voxel:
+    size: 1
+  map:
+    building_path: drone_nav_rl/assets/stl/buildings.stl
+    scale: 0.5
+    position: [-213.83, -198.43, 0]
+    orientation: [0, 0, 0, 1]
+  obstacle:
+    num_obstacles: 100
+    min_radius: 5
+    max_radius: 10
+    min_height: 60
+    max_height: 200
+  region:
+    x_min: -500
+    x_max: 500
+    y_min: -500
+    y_max: 500
+    z_min: 3
+    z_max: 20
+    z_sampling: low
+    spawn_mode: cross_map
+    side_band_ratio: 0.12
+  target_clearance: 2.0
+
+drone:
+  init_pos: random
+  urdf_path: drone_nav_rl/assets/urdf/cf2x.urdf
+  scale: 1.0
+  sensor: depth_camera
